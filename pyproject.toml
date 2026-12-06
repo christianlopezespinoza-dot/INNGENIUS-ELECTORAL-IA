@@ -1,2 +1,44 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="test"
+name = "inngenius-code-checker"
+version = "0.1.0"
+description = "Analizador estático de código para la plataforma INNGENIUS Electoral IA."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "ChristianLE", email = "christian@inngenius.co" },
+]
+keywords = ["linter", "static-analysis", "electoral", "inngenius", "chiapas"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov"]
+
+[project.scripts]
+inngenius-check = "inngenius_code_checker.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/christianlopezespinoza-dot/INNGENIUS-ELECTORAL-IA"
+Repository = "https://github.com/christianlopezespinoza-dot/INNGENIUS-ELECTORAL-IA"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["inngenius_code_checker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
