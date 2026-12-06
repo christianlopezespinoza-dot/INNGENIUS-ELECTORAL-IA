@@ -1,0 +1,2 @@
+[console_scripts]
+inngenius-check = inngenius_code_checker.cli:main

@@ -1,0 +1,28 @@
+Metadata-Version: 2.4
+Name: inngenius-code-checker
+Version: 0.1.0
+Summary: Analizador estático de código para la plataforma INNGENIUS Electoral IA.
+Author-email: ChristianLE <christian@inngenius.co>
+License: MIT
+Project-URL: Homepage, https://github.com/christianlopezespinoza-dot/INNGENIUS-ELECTORAL-IA
+Project-URL: Repository, https://github.com/christianlopezespinoza-dot/INNGENIUS-ELECTORAL-IA
+Keywords: linter,static-analysis,electoral,inngenius,chiapas
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=7; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: shapely>=2.0; extra == "dev"
+Requires-Dist: geopandas>=1.0; extra == "dev"
+Requires-Dist: folium>=1.0; extra == "dev"
+Requires-Dist: pandas>=2.0; extra == "dev"
+
+# INNGENIUS

@@ -1,0 +1,122 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "descripcion": "Muestra de secciones electorales — Tuxtla Gutiérrez, Chiapas",
+    "fuente": "INE Marco Geográfico Electoral (referencia estructural)",
+    "nota": "Datos de muestra para desarrollo y pruebas. No usar como datos oficiales.",
+    "entidad": "07 — Chiapas",
+    "municipio": "101 — Tuxtla Gutiérrez"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ENTIDAD": 7,
+        "MUNICIPIO": 101,
+        "SECCION": 1001,
+        "DISTRITO_LOCAL": 3,
+        "DISTRITO_FEDERAL": 2,
+        "MUNICIPIO_NOMBRE": "Tuxtla Gutiérrez",
+        "LISTA_NOMINAL": 2850
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-93.1200, 16.7520],
+          [-93.1150, 16.7520],
+          [-93.1150, 16.7560],
+          [-93.1200, 16.7560],
+          [-93.1200, 16.7520]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ENTIDAD": 7,
+        "MUNICIPIO": 101,
+        "SECCION": 1002,
+        "DISTRITO_LOCAL": 3,
+        "DISTRITO_FEDERAL": 2,
+        "MUNICIPIO_NOMBRE": "Tuxtla Gutiérrez",
+        "LISTA_NOMINAL": 3120
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-93.1150, 16.7520],
+          [-93.1100, 16.7520],
+          [-93.1100, 16.7560],
+          [-93.1150, 16.7560],
+          [-93.1150, 16.7520]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ENTIDAD": 7,
+        "MUNICIPIO": 101,
+        "SECCION": 1003,
+        "DISTRITO_LOCAL": 3,
+        "DISTRITO_FEDERAL": 2,
+        "MUNICIPIO_NOMBRE": "Tuxtla Gutiérrez",
+        "LISTA_NOMINAL": 1980
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-93.1200, 16.7560],
+          [-93.1150, 16.7560],
+          [-93.1150, 16.7600],
+          [-93.1200, 16.7600],
+          [-93.1200, 16.7560]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ENTIDAD": 7,
+        "MUNICIPIO": 101,
+        "SECCION": 1004,
+        "DISTRITO_LOCAL": 4,
+        "DISTRITO_FEDERAL": 2,
+        "MUNICIPIO_NOMBRE": "Tuxtla Gutiérrez",
+        "LISTA_NOMINAL": 4200
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-93.1150, 16.7560],
+          [-93.1100, 16.7560],
+          [-93.1100, 16.7600],
+          [-93.1150, 16.7600],
+          [-93.1150, 16.7560]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ENTIDAD": 7,
+        "MUNICIPIO": 101,
+        "SECCION": 1005,
+        "DISTRITO_LOCAL": 4,
+        "DISTRITO_FEDERAL": 2,
+        "MUNICIPIO_NOMBRE": "Tuxtla Gutiérrez",
+        "LISTA_NOMINAL": 2670
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-93.1250, 16.7520],
+          [-93.1200, 16.7520],
+          [-93.1200, 16.7600],
+          [-93.1250, 16.7600],
+          [-93.1250, 16.7520]
+        ]]
+      }
+    }
+  ]
+}

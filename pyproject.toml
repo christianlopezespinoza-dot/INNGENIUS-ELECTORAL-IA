@@ -26,7 +26,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "pytest-cov"]
+dev = ["pytest>=7", "pytest-cov", "shapely>=2.0", "geopandas>=1.0", "folium>=1.0", "pandas>=2.0"]
 
 [project.scripts]
 inngenius-check = "inngenius_code_checker.cli:main"
@@ -37,7 +37,7 @@ Repository = "https://github.com/christianlopezespinoza-dot/INNGENIUS-ELECTORAL-
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["inngenius_code_checker*"]
+include = ["inngenius_code_checker*", "inngenius_electoral*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
