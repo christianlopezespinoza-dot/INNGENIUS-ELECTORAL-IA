@@ -75,10 +75,27 @@ class Seccion:
         """True si la sección está actualmente vigente."""
         return self.vigencia == EstadoVigencia.VIGENTE
 
+    @property
+    def clave_completa(self) -> str:
+        """Clave compuesta oficial INE: entidad(2) + distrito_local(2) + municipio(3) + seccion(4).
+
+        Ejemplo: entidad=7, distrito_local=3, municipio=101, seccion=1001
+                 → '0703101' + '1001' → '07031011001'
+
+        Esta clave es la llave de join entre capas geoespaciales y datos tabulares.
+        """
+        return (
+            f"{self.entidad_id:02d}"
+            f"{self.distrito_local_id:02d}"
+            f"{self.municipio_id:03d}"
+            f"{self.clave_seccion:04d}"
+        )
+
     def to_dict(self) -> dict:
         """Serializa a diccionario para exportación."""
         return {
             "clave_seccion": self.clave_seccion,
+            "clave_completa": self.clave_completa,
             "entidad_id": self.entidad_id,
             "municipio_id": self.municipio_id,
             "distrito_local_id": self.distrito_local_id,
