@@ -1,10 +1,13 @@
 """Calculador de indicadores electorales por sección.
 
-Recibe los datos del join (geo + tabular + partidos) y devuelve
-un IndicadoresSeccion con todos los indicadores calculados.
+Fórmulas oficiales INNGENIUS
+-----------------------------
+participacion_pct  = votos_emitidos / lista_nominal × 100
+pct_partido        = votos_partido / votos_validos × 100
+margen             = %_ganador − %_segundo_lugar  (puntos porcentuales)
 """
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 from ..models.seccion import SeccionGeo
 from ..models.indicadores import DatoElectoral, IndicadoresSeccion
@@ -28,84 +31,101 @@ def calcular_indicadores(
     tab:
         DatoElectoral con datos tabulares del proceso electoral. Puede ser None.
     partidos:
-        Lista de ResultadoPartido para calcular competitividad. Puede ser None.
+        Lista de ResultadoPartido para calcular pct_partidos y margen.
 
     Returns
     -------
     IndicadoresSeccion:
-        Indicadores calculados. Los campos sin fuente de datos quedan en None.
-
-    Indicadores
-    -----------
-    participacion_pct    = votos_totales / lista_nominal × 100
-    densidad_electoral   = lista_nominal / area_km2
-    votos_nulos_pct      = votos_nulos / votos_totales × 100
-    cobertura_pct        = casillas_cubiertas / casillas_totales × 100
-    indice_competitividad= 1 − (1er − 2do) / votos_validos  ∈ [0, 1]
+        Indicadores calculados. Los campos sin fuente quedan en None / {}.
     """
-    # Extraer campos de la capa geoespacial
+    # --- Extraer campos geoespaciales ---
     if geo:
-        clave_seccion = geo.clave_seccion
-        entidad_id = geo.entidad_id
-        municipio_id = geo.municipio_id
+        clave_seccion    = geo.clave_seccion
+        entidad_id       = geo.entidad_id
+        municipio_id     = geo.municipio_id
         distrito_local_id = geo.distrito_local_id
         nombre_municipio = geo.nombre_municipio
         lista_nominal_geo = geo.lista_nominal
-        area_km2 = geo.area_km2
-        centroid_lat = geo.centroid_lat
-        centroid_lon = geo.centroid_lon
-        tiene_geometria = geo.tiene_geometria()
+        area_km2         = geo.area_km2
+        centroid_lat     = geo.centroid_lat
+        centroid_lon     = geo.centroid_lon
+        tiene_geometria  = geo.tiene_geometria()
     else:
-        # Sin geometría: derivar campos desde clave_completa
-        clave_seccion = int(clave_completa[7:])
-        entidad_id = int(clave_completa[:2])
-        municipio_id = int(clave_completa[4:7])
+        clave_seccion    = int(clave_completa[7:])
+        entidad_id       = int(clave_completa[:2])
+        municipio_id     = int(clave_completa[4:7])
         distrito_local_id = int(clave_completa[2:4])
         nombre_municipio = ""
         lista_nominal_geo = 0
-        area_km2 = 0.0
-        centroid_lat = 0.0
-        centroid_lon = 0.0
-        tiene_geometria = False
+        area_km2         = 0.0
+        centroid_lat     = 0.0
+        centroid_lon     = 0.0
+        tiene_geometria  = False
 
-    # Lista nominal: preferir dato tabular si está disponible
+    # Lista nominal: preferir dato tabular (más actualizado)
     lista_nominal = tab.lista_nominal if tab and tab.lista_nominal > 0 else lista_nominal_geo
     join_completo = geo is not None and tab is not None
 
-    # --- Indicador: participación ---
+    # -----------------------------------------------------------------------
+    # Indicador 1 — Participación
+    # participacion_pct = votos_emitidos / lista_nominal × 100
+    # -----------------------------------------------------------------------
     participacion_pct: Optional[float] = None
     if tab and lista_nominal > 0:
-        participacion_pct = min(tab.votos_totales / lista_nominal * 100, 100.0)
+        participacion_pct = round(tab.votos_emitidos / lista_nominal * 100, 4)
 
-    # --- Indicador: densidad electoral ---
+    # -----------------------------------------------------------------------
+    # Indicador 2 — Densidad electoral
+    # densidad_electoral = lista_nominal / area_km2
+    # -----------------------------------------------------------------------
     densidad_electoral: Optional[float] = None
     if lista_nominal > 0 and area_km2 > 0:
-        densidad_electoral = lista_nominal / area_km2
+        densidad_electoral = round(lista_nominal / area_km2, 4)
 
-    # --- Indicador: votos nulos % ---
+    # -----------------------------------------------------------------------
+    # Indicador 3 — Votos nulos %
+    # votos_nulos_pct = votos_nulos / votos_emitidos × 100
+    # -----------------------------------------------------------------------
     votos_nulos_pct: Optional[float] = None
-    if tab and tab.votos_totales > 0:
-        votos_nulos_pct = tab.votos_nulos / tab.votos_totales * 100
+    if tab and tab.votos_emitidos > 0:
+        votos_nulos_pct = round(tab.votos_nulos / tab.votos_emitidos * 100, 4)
 
-    # --- Indicador: cobertura de representantes ---
+    # -----------------------------------------------------------------------
+    # Indicador 4 — Cobertura de representantes
+    # cobertura_pct = casillas_cubiertas / casillas_totales × 100
+    # -----------------------------------------------------------------------
     cobertura_pct: Optional[float] = None
     if tab and tab.casillas_totales > 0:
-        cobertura_pct = min(tab.casillas_cubiertas / tab.casillas_totales * 100, 100.0)
-
-    # --- Indicador: índice de competitividad ---
-    competitividad: Optional[float] = None
-    if partidos and tab and tab.votos_validos > 0:
-        votos_ordenados = sorted(
-            [p.votos for p in partidos], reverse=True
+        cobertura_pct = round(
+            min(tab.casillas_cubiertas / tab.casillas_totales * 100, 100.0), 4
         )
-        if len(votos_ordenados) >= 2:
-            primero = votos_ordenados[0]
-            segundo = votos_ordenados[1]
-            margen = (primero - segundo) / tab.votos_validos
-            competitividad = round(max(0.0, min(1.0, 1.0 - margen)), 4)
-        elif len(votos_ordenados) == 1:
-            # Un solo partido — competitividad mínima
-            competitividad = 0.0
+
+    # -----------------------------------------------------------------------
+    # Indicadores 5 y 6 — % por partido y margen
+    # pct_partido = votos_partido / votos_validos × 100
+    # margen      = %_ganador − %_segundo_lugar  (pp)
+    # -----------------------------------------------------------------------
+    pct_partidos: Dict[str, float] = {}
+    margen: Optional[float] = None
+    partido_ganador: Optional[str] = None
+
+    if partidos and tab and tab.votos_validos > 0:
+        # Calcular % de cada partido sobre votos válidos
+        for rp in partidos:
+            pct_partidos[rp.partido] = round(
+                rp.votos / tab.votos_validos * 100, 4
+            )
+
+        # Ordenar por % descendente
+        ordenados = sorted(pct_partidos.items(), key=lambda x: x[1], reverse=True)
+        partido_ganador = ordenados[0][0]
+
+        if len(ordenados) >= 2:
+            # margen = %_ganador − %_segundo_lugar
+            margen = round(ordenados[0][1] - ordenados[1][1], 4)
+        else:
+            # Un solo partido — margen es su propio porcentaje
+            margen = round(ordenados[0][1], 4)
 
     return IndicadoresSeccion(
         clave_completa=clave_completa,
@@ -122,7 +142,9 @@ def calcular_indicadores(
         densidad_electoral=densidad_electoral,
         votos_nulos_pct=votos_nulos_pct,
         cobertura_representantes_pct=cobertura_pct,
-        indice_competitividad=competitividad,
+        pct_partidos=pct_partidos,
+        margen=margen,
+        partido_ganador=partido_ganador,
         tiene_geometria=tiene_geometria,
         join_completo=join_completo,
     )

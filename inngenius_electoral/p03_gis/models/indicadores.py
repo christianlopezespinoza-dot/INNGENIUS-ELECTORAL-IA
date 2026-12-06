@@ -2,10 +2,16 @@
 
 Indicadores calculados sobre el join entre capa geoespacial
 y datos tabulares, usando clave_completa como llave.
+
+Fórmulas oficiales INNGENIUS
+-----------------------------
+participacion_pct  = votos_emitidos / lista_nominal × 100
+pct_partido        = votos_partido / votos_validos × 100
+margen             = %_ganador − %_segundo_lugar  (pp)
 """
 
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Dict, Optional
 
 
 @dataclass
@@ -39,8 +45,8 @@ class DatoElectoral:
 
     clave_completa: str
     lista_nominal: int = 0
-    votos_totales: int = 0
-    votos_validos: int = 0
+    votos_emitidos: int = 0       # boletas depositadas en urna
+    votos_validos: int = 0        # votos_emitidos − nulos − candidatos_nr
     votos_nulos: int = 0
     votos_candidato_nr: int = 0
     casillas_totales: int = 0
@@ -57,7 +63,7 @@ class DatoElectoral:
             )
         if not self.clave_completa.isdigit():
             raise ValueError(f"clave_completa debe ser numérica: '{self.clave_completa}'")
-        for campo in ("lista_nominal", "votos_totales", "votos_validos",
+        for campo in ("lista_nominal", "votos_emitidos", "votos_validos",
                       "votos_nulos", "votos_candidato_nr",
                       "casillas_totales", "casillas_cubiertas"):
             if getattr(self, campo) < 0:
@@ -120,11 +126,14 @@ class IndicadoresSeccion:
     area_km2: float = 0.0
     centroid_lat: float = 0.0
     centroid_lon: float = 0.0
-    participacion_pct: Optional[float] = None
-    densidad_electoral: Optional[float] = None
-    votos_nulos_pct: Optional[float] = None
+    # --- Indicadores ---
+    participacion_pct: Optional[float] = None          # votos_emitidos / lista_nominal × 100
+    densidad_electoral: Optional[float] = None         # lista_nominal / area_km2
+    votos_nulos_pct: Optional[float] = None            # votos_nulos / votos_emitidos × 100
     cobertura_representantes_pct: Optional[float] = None
-    indice_competitividad: Optional[float] = None
+    pct_partidos: Dict[str, float] = field(default_factory=dict)  # partido → votos/votos_validos × 100
+    margen: Optional[float] = None                     # %_ganador − %_segundo_lugar (pp)
+    partido_ganador: Optional[str] = None
     tiene_geometria: bool = False
     join_completo: bool = False
 
@@ -145,7 +154,9 @@ class IndicadoresSeccion:
             "densidad_electoral": round(self.densidad_electoral, 2) if self.densidad_electoral is not None else None,
             "votos_nulos_pct": round(self.votos_nulos_pct, 2) if self.votos_nulos_pct is not None else None,
             "cobertura_representantes_pct": round(self.cobertura_representantes_pct, 2) if self.cobertura_representantes_pct is not None else None,
-            "indice_competitividad": round(self.indice_competitividad, 4) if self.indice_competitividad is not None else None,
+            "pct_partidos": {k: round(v, 2) for k, v in self.pct_partidos.items()},
+            "margen": round(self.margen, 2) if self.margen is not None else None,
+            "partido_ganador": self.partido_ganador,
             "tiene_geometria": self.tiene_geometria,
             "join_completo": self.join_completo,
         }
