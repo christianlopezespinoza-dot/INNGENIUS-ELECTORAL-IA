@@ -1,0 +1,1 @@
+{"tasks":[{"command":"python -m pytest tests -v","group":"test","label":"Tests","presentation":{"panel":"shared","reveal":"always"},"type":"shell"},{"command":"python src/main.py","group":"none","label":"Demo","type":"shell"}],"version":"2.0.0"}

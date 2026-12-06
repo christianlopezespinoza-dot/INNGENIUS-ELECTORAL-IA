@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-size="18" font-weight="bold">Datos y proyección</text>
+<line x1="70.0" y1="46" x2="70.0" y2="466" stroke="#e5e7eb"/>
+<text x="70.0" y="486" text-anchor="middle" font-size="11" fill="#374151">0.73</text>
+<line x1="232.0" y1="46" x2="232.0" y2="466" stroke="#e5e7eb"/>
+<text x="232.0" y="486" text-anchor="middle" font-size="11" fill="#374151">2.64</text>
+<line x1="394.0" y1="46" x2="394.0" y2="466" stroke="#e5e7eb"/>
+<text x="394.0" y="486" text-anchor="middle" font-size="11" fill="#374151">4.55</text>
+<line x1="556.0" y1="46" x2="556.0" y2="466" stroke="#e5e7eb"/>
+<text x="556.0" y="486" text-anchor="middle" font-size="11" fill="#374151">6.45</text>
+<line x1="718.0" y1="46" x2="718.0" y2="466" stroke="#e5e7eb"/>
+<text x="718.0" y="486" text-anchor="middle" font-size="11" fill="#374151">8.36</text>
+<line x1="880.0" y1="46" x2="880.0" y2="466" stroke="#e5e7eb"/>
+<text x="880.0" y="486" text-anchor="middle" font-size="11" fill="#374151">10.27</text>
+<line x1="70" y1="46.0" x2="880" y2="46.0" stroke="#e5e7eb"/>
+<text x="62" y="50.0" text-anchor="end" font-size="11" fill="#374151">27.42</text>
+<line x1="70" y1="130.0" x2="880" y2="130.0" stroke="#e5e7eb"/>
+<text x="62" y="134.0" text-anchor="end" font-size="11" fill="#374151">22.17</text>
+<line x1="70" y1="214.0" x2="880" y2="214.0" stroke="#e5e7eb"/>
+<text x="62" y="218.0" text-anchor="end" font-size="11" fill="#374151">16.93</text>
+<line x1="70" y1="298.0" x2="880" y2="298.0" stroke="#e5e7eb"/>
+<text x="62" y="302.0" text-anchor="end" font-size="11" fill="#374151">11.68</text>
+<line x1="70" y1="382.0" x2="880" y2="382.0" stroke="#e5e7eb"/>
+<text x="62" y="386.0" text-anchor="end" font-size="11" fill="#374151">6.44</text>
+<line x1="70" y1="466.0" x2="880" y2="466.0" stroke="#e5e7eb"/>
+<text x="62" y="470.0" text-anchor="end" font-size="11" fill="#374151">1.19</text>
+<line x1="70" y1="466" x2="880" y2="466" stroke="#111827" stroke-width="1.5"/>
+<line x1="70" y1="46" x2="70" y2="466" stroke="#111827" stroke-width="1.5"/>
+<polyline points="92.9,437.0 177.8,405.0 262.7,373.0 347.6,340.9 432.5,308.9 517.5,260.9" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<rect x="80" y="498" width="14" height="14" fill="#2563eb"/>
+<text x="98" y="509" font-size="12">datos</text>
+<polyline points="517.5,263.7 602.4,220.8 687.3,175.1 857.1,75.0" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="7 5"/>
+</svg>

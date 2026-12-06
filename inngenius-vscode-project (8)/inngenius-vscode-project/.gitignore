@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# Tus velas reales son privadas: no se versionan.
+data/velas_reales.csv
+# La cartografía del INE es pesada y se descarga aparte: no se versiona.
+data/cartografia_ine/chiapas_07/
+data/cartografia_ine/secciones_chiapas.geojson

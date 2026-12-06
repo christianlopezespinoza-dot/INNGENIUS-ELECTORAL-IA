@@ -1,0 +1,1 @@
+{"configurations":[{"console":"integratedTerminal","name":"Demo INNGENIUS","program":"${workspaceFolder}/src/main.py","request":"launch","type":"debugpy"},{"console":"integratedTerminal","name":"ML Kids","program":"${workspaceFolder}/examples/ml_kids.py","request":"launch","type":"debugpy"}],"version":"0.2.0"}
